@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión - Restaurante</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="navbar-brand">
+        <i class="fas fa-utensils"></i>
+        <span>Sistema de Gestión de Restaurante</span>
+    </div>
+    <div class="navbar-menu">
+        <a href="index.html" class="active"><i class="fas fa-home"></i> Dashboard</a>
+        <a href="insumos.html"><i class="fas fa-box"></i> Insumos</a>
+        <a href="platos.html"><i class="fas fa-plate-wheat"></i> Platos</a>
+        <a href="pedidos.html"><i class="fas fa-receipt"></i> Pedidos</a>
+        <button class="btn" onclick="toggleDarkMode()"
+                style="background: var(--secondary); color: white; margin-left: auto;">
+            <i class="fas fa-moon" id="darkModeIcon"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container">
+    <div class="page-header">
+        <h1>Dashboard</h1>
+        <p>Resumen del sistema de gestión</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon blue">
+                <i class="fas fa-box"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="totalInsumos">0</h3>
+                <p>Total Insumos</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon red">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="stockBajo">0</h3>
+                <p>Stock Bajo</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">
+                <i class="fas fa-plate-wheat"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="totalPlatos">0</h3>
+                <p>Total Platos</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon purple">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="platosActivos">0</h3>
+                <p>Platos Activos</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="valorInventario">S/ 0.00</h3>
+                <p>Valor del Inventario</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon cyan">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="precioPromedio">S/ 0.00</h3>
+                <p>Precio Promedio</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gráficos -->
+    <div class="tables-grid" style="margin-bottom: 1.5rem;">
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-chart-pie"></i> Distribución de Platos por Tipo</h3>
+            </div>
+            <div class="card-body">
+                <canvas id="platosTipoChart" style="max-height: 300px;"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-chart-bar"></i> Top 5 Platos más Caros</h3>
+            </div>
+            <div class="card-body">
+                <canvas id="platosCarosChart" style="max-height: 300px;"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Tables -->
+    <div class="tables-grid">
+        <!-- Insumos con Stock Bajo -->
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Insumos con Stock Bajo</h3>
+                <a href="insumos.html" class="btn-link">Ver todos</a>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Insumo</th>
+                        <th>Stock</th>
+                        <th>Mínimo</th>
+                        <th>Estado</th>
+                    </tr>
+                    </thead>
+                    <tbody id="stockBajoTable">
+                    <tr>
+                        <td colspan="4" class="text-center">Cargando...</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Platos más populares -->
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-star"></i> Platos del Menú</h3>
+                <a href="platos.html" class="btn-link">Ver todos</a>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Plato</th>
+                        <th>Tipo</th>
+                        <th>Precio</th>
+                        <th>Estado</th>
+                    </tr>
+                    </thead>
+                    <tbody id="platosTable">
+                    <tr>
+                        <td colspan="4" class="text-center">Cargando...</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/notifications.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

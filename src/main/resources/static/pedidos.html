@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procesar Pedidos - Restaurante</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="navbar-brand">
+        <i class="fas fa-utensils"></i>
+        <span>Sistema de Gestión de Restaurante</span>
+    </div>
+    <div class="navbar-menu">
+        <a href="index.html"><i class="fas fa-home"></i> Dashboard</a>
+        <a href="insumos.html"><i class="fas fa-box"></i> Insumos</a>
+        <a href="platos.html"><i class="fas fa-plate-wheat"></i> Platos</a>
+        <a href="pedidos.html" class="active"><i class="fas fa-receipt"></i> Pedidos</a>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container">
+    <div class="page-header">
+        <div>
+            <h1>Procesar Pedidos</h1>
+            <p>Registra pedidos y descuenta el stock automáticamente</p>
+        </div>
+    </div>
+
+    <div class="tables-grid">
+        <!-- Formulario de Pedido -->
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-shopping-cart"></i> Nuevo Pedido</h3>
+            </div>
+            <div class="card-body">
+                <form id="pedidoForm" onsubmit="procesarPedido(event)">
+                    <div class="form-group">
+                        <label for="platoSelect">Seleccionar Plato *</label>
+                        <select class="form-control" id="platoSelect" required>
+                            <option value="">Cargando platos...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cantidad">Cantidad *</label>
+                        <input type="number" class="form-control" id="cantidad"
+                               min="1" value="1" required>
+                    </div>
+
+                    <div id="platoInfo" style="display: none; margin-bottom: 1rem; padding: 1rem;
+                                                   background: var(--light); border-radius: 0.5rem;">
+                        <h4 style="margin-bottom: 0.5rem;">Detalles del Plato</h4>
+                        <p><strong>Nombre:</strong> <span id="platoNombre"></span></p>
+                        <p><strong>Tipo:</strong> <span id="platoTipo"></span></p>
+                        <p><strong>Precio:</strong> S/ <span id="platoPrecio"></span></p>
+                        <p style="margin-bottom: 0;"><strong>Total:</strong> S/ <span id="platoTotal">0.00</span></p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-check"></i> Procesar Pedido
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Insumos Requeridos -->
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-list"></i> Insumos Requeridos</h3>
+            </div>
+            <div class="card-body">
+                <div id="insumosRequeridos">
+                    <p class="text-center" style="color: var(--secondary);">
+                        Selecciona un plato para ver los insumos requeridos
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Historial de Pedidos -->
+    <div class="card" style="margin-top: 1.5rem;">
+        <div class="card-header">
+            <h3><i class="fas fa-history"></i> Pedidos Procesados Hoy</h3>
+            <button class="btn btn-primary" onclick="clearHistory()">
+                <i class="fas fa-trash"></i> Limpiar Historial
+            </button>
+        </div>
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Hora</th>
+                    <th>Plato</th>
+                    <th>Cantidad</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                </tr>
+                </thead>
+                <tbody id="historialTable">
+                <tr>
+                    <td colspan="5" class="text-center">No hay pedidos procesados</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="/js/pedidos.js"></script>
+</body>
+</html>
